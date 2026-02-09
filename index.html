@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExSol Email Signature - Professional Signatures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-50 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-blue-600">✉️ Email Signature</h1>
+            <p class="text-gray-600 mt-2">Create a professional email signature in seconds</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Form -->
+            <div class="bg-white rounded-2xl shadow-xl p-6">
+                <form id="signatureForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                        <input type="text" name="name" placeholder="John Doe" required
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Job Title</label>
+                        <input type="text" name="title" placeholder="Software Engineer"
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Company</label>
+                        <input type="text" name="company" placeholder="Acme Inc."
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                        <input type="email" name="email" placeholder="john@example.com" required
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                        <input type="tel" name="phone" placeholder="+1 234 567 8900"
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Website</label>
+                        <input type="url" name="website" placeholder="https://example.com"
+                            class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">LinkedIn</label>
+                            <input type="text" name="linkedin" placeholder="username"
+                                class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Twitter</label>
+                            <input type="text" name="twitter" placeholder="@username"
+                                class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Template</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="template" value="minimal" class="sr-only peer" checked>
+                                <div class="px-3 py-2 border-2 rounded-lg text-center text-sm peer-checked:border-blue-600 peer-checked:bg-blue-50">
+                                    Minimal
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="template" value="classic" class="sr-only peer">
+                                <div class="px-3 py-2 border-2 rounded-lg text-center text-sm peer-checked:border-blue-600 peer-checked:bg-blue-50">
+                                    Classic
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="template" value="modern" class="sr-only peer">
+                                <div class="px-3 py-2 border-2 rounded-lg text-center text-sm peer-checked:border-blue-600 peer-checked:bg-blue-50">
+                                    Modern
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Color</label>
+                        <input type="color" name="color" value="#2563eb" class="w-full h-10 rounded cursor-pointer">
+                    </div>
+                </form>
+            </div>
+
+            <!-- Preview -->
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl shadow-xl p-6">
+                    <h3 class="font-semibold text-gray-700 mb-4">Preview</h3>
+                    <div id="preview" class="border rounded-lg p-4 bg-gray-50">
+                        <!-- Signature preview renders here -->
+                    </div>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="copySignature()" 
+                        class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition">
+                        📋 Copy HTML
+                    </button>
+                    <button onclick="copyAsText()" 
+                        class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition">
+                        📝 Copy Text
+                    </button>
+                </div>
+                
+                <div id="copyStatus" class="text-center text-green-600 font-medium hidden">
+                    ✅ Copied to clipboard!
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-gray-500 mt-8 text-sm">
+            Free: 3 templates • Pro: 20+ templates + analytics for $9/month
+        </p>
+    </div>
+
+    <script>
+        const form = document.getElementById('signatureForm');
+        const preview = document.getElementById('preview');
+        
+        function generateSignature() {
+            const data = Object.fromEntries(new FormData(form).entries());
+            const color = data.color || '#2563eb';
+            
+            const socialLinks = [];
+            if (data.linkedin) socialLinks.push(`<a href="https://linkedin.com/in/${data.linkedin}" style="color:${color};text-decoration:none;">LinkedIn</a>`);
+            if (data.twitter) socialLinks.push(`<a href="https://twitter.com/${data.twitter.replace('@','')}" style="color:${color};text-decoration:none;">Twitter</a>`);
+            
+            const templates = {
+                minimal: `
+                    <table cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;font-size:14px;color:#333;">
+                        <tr>
+                            <td style="padding-bottom:8px;">
+                                <strong style="color:${color};font-size:16px;">${data.name}</strong>
+                                ${data.title ? `<br><span style="color:#666;">${data.title}${data.company ? ` · ${data.company}` : ''}</span>` : ''}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-size:13px;color:#666;">
+                                ${data.email ? `<a href="mailto:${data.email}" style="color:${color};text-decoration:none;">${data.email}</a>` : ''}
+                                ${data.phone ? `<br>${data.phone}` : ''}
+                                ${data.website ? `<br><a href="${data.website}" style="color:${color};text-decoration:none;">${data.website.replace('https://','').replace('http://','')}</a>` : ''}
+                            </td>
+                        </tr>
+                        ${socialLinks.length ? `<tr><td style="padding-top:8px;">${socialLinks.join(' · ')}</td></tr>` : ''}
+                    </table>
+                `,
+                classic: `
+                    <table cellpadding="0" cellspacing="0" style="font-family:Georgia,serif;font-size:14px;color:#333;">
+                        <tr>
+                            <td style="border-left:3px solid ${color};padding-left:12px;">
+                                <strong style="font-size:16px;">${data.name}</strong>
+                                ${data.title ? `<br><em>${data.title}</em>` : ''}
+                                ${data.company ? `<br><strong>${data.company}</strong>` : ''}
+                                <br><br>
+                                ${data.email ? `📧 <a href="mailto:${data.email}" style="color:${color};">${data.email}</a><br>` : ''}
+                                ${data.phone ? `📱 ${data.phone}<br>` : ''}
+                                ${data.website ? `🌐 <a href="${data.website}" style="color:${color};">${data.website.replace('https://','').replace('http://','')}</a><br>` : ''}
+                                ${socialLinks.length ? `<br>${socialLinks.join(' | ')}` : ''}
+                            </td>
+                        </tr>
+                    </table>
+                `,
+                modern: `
+                    <table cellpadding="0" cellspacing="0" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;color:#333;">
+                        <tr>
+                            <td style="background:linear-gradient(90deg,${color}22,transparent);padding:16px;border-radius:8px;">
+                                <strong style="color:${color};font-size:18px;">${data.name}</strong>
+                                ${data.title ? `<br><span style="color:#555;">${data.title}</span>` : ''}
+                                ${data.company ? `<span style="color:#888;"> @ ${data.company}</span>` : ''}
+                                <br><br>
+                                <table cellpadding="0" cellspacing="0" style="font-size:13px;">
+                                    ${data.email ? `<tr><td style="padding:2px 8px 2px 0;color:#888;">Email</td><td><a href="mailto:${data.email}" style="color:${color};text-decoration:none;">${data.email}</a></td></tr>` : ''}
+                                    ${data.phone ? `<tr><td style="padding:2px 8px 2px 0;color:#888;">Phone</td><td>${data.phone}</td></tr>` : ''}
+                                    ${data.website ? `<tr><td style="padding:2px 8px 2px 0;color:#888;">Web</td><td><a href="${data.website}" style="color:${color};text-decoration:none;">${data.website.replace('https://','').replace('http://','')}</a></td></tr>` : ''}
+                                </table>
+                                ${socialLinks.length ? `<div style="margin-top:12px;">${socialLinks.join(' · ')}</div>` : ''}
+                            </td>
+                        </tr>
+                    </table>
+                `
+            };
+            
+            return templates[data.template] || templates.minimal;
+        }
+        
+        function updatePreview() {
+            preview.innerHTML = generateSignature();
+        }
+        
+        // Update preview on any input change
+        form.addEventListener('input', updatePreview);
+        form.addEventListener('change', updatePreview);
+        
+        // Initial preview
+        updatePreview();
+        
+        function copySignature() {
+            const html = generateSignature();
+            navigator.clipboard.write([
+                new ClipboardItem({
+                    'text/html': new Blob([html], { type: 'text/html' }),
+                    'text/plain': new Blob([preview.innerText], { type: 'text/plain' })
+                })
+            ]).then(showCopied);
+        }
+        
+        function copyAsText() {
+            navigator.clipboard.writeText(preview.innerText).then(showCopied);
+        }
+        
+        function showCopied() {
+            const status = document.getElementById('copyStatus');
+            status.classList.remove('hidden');
+            setTimeout(() => status.classList.add('hidden'), 2000);
+        }
+    </script>
+</body>
+</html>
